@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LDR Expense Tracker</title>
+</head>
+<body>
+  <h2>Expense Tracker</h2>
+  <form id="expenseForm">
+    Date: <input type="date" name="date" required><br><br>
+    Person: 
+    <select name="person">
+      <option value="Insia">Insia</option>
+      <option value="Abi">Abi</option>
+    </select><br><br>
+    Category: 
+    <select name="category">
+      <option value="Food">Food</option>
+      <option value="Gifts">Gifts</option>
+      <option value="Travel">Travel</option>
+      <option value="Entertainment">Entertainment</option>
+      <option value="Other">Other</option>
+    </select><br><br>
+    Amount: <input type="number" name="amount" step="0.01" required><br><br>
+    Notes: <input type="text" name="notes"><br><br>
+    <button type="submit">Save</button>
+  </form>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbx30bwHrUNL4Jd3EBrutEn9WHj8k0dNBznLP4NisfHyqrnDxC6AnLb3ML5ALIDpYt9y/exec";
+    document.getElementById('expenseForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: JSON.stringify(data)
+      }).then(res => alert("Saved!"))
+        .catch(err => console.error(err));
+    });
+  </script>
+</body>
+</html>
